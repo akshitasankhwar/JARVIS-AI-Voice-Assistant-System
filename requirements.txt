@@ -2,3 +2,4 @@ SpeechRecognition
 pyttsx3==2.90
 pyaudio
 wikipedia
+python-dotenv

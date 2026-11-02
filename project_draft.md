@@ -36,7 +36,7 @@ The JARVIS AI Voice Assistant System is an intelligent, voice-controlled persona
 | **Speech Recognition** | SpeechRecognition, PyAudio                    | Capture and transcribe voice input           |
 | **Text-to-Speech**    | pyttsx3 (SAPI5)                               | Offline TTS for CLI module                   |
 | **Text-to-Speech**    | gTTS (Google Text-to-Speech)                  | Online TTS for web module                    |
-| **AI / LLM**          | Google Generative AI (Gemini 2.5 Flash)       | Natural language understanding & generation  |
+| **AI / LLM**          | Google Gemini (google-genai SDK)              | Natural language understanding & generation  |
 | **Web Framework**     | Streamlit                                     | Web UI for Multilingual Assistant            |
 | **Knowledge Base**    | Wikipedia API                                 | Factual information retrieval                |
 | **Web Automation**    | webbrowser (stdlib)                           | Open URLs in the default browser             |
@@ -111,24 +111,26 @@ JARVIS-System/
 
 **Entry Point:** `Multilingual AI Assistant/main.py`  
 **Interface:** Web browser (Streamlit)  
-**AI Engine:** Google Gemini 2.5 Flash  
+**AI Engine:** Google Gemini (Flash, Flash Lite or Pro, chosen in the sidebar)  
 **Voice Engine:** gTTS (Google Text-to-Speech)
 
 #### Features
 
-- **Voice Input:** Captures user speech via microphone using SpeechRecognition.
-- **AI-Powered Responses:** Sends the transcribed text to Google Gemini for intelligent, natural language responses.
-- **Text Display:** Shows the AI-generated response in a scrollable text area.
-- **Audio Playback:** Converts the response to speech (MP3) and plays it in the browser.
-- **Audio Download:** Provides a download button for the generated speech file.
+- **Chat Interface:** A conversation view with a dark JARVIS theme. Gemini remembers earlier messages, so follow-up questions work.
+- **Type or Speak:** One input box accepts typed messages or voice recorded in the browser.
+- **Any Language In:** Voice recordings are transcribed by Gemini, which detects the spoken language automatically.
+- **Same Language Out:** Gemini replies in the user's language, or in a fixed language chosen in the sidebar (useful for translation).
+- **Streaming Answers:** The reply appears word by word as Gemini writes it.
+- **Spoken Replies:** The reply is converted to speech with gTTS in the detected language (69 languages), played in the browser, and can be downloaded as MP3.
+- **Friendly Errors:** Invalid API keys, usage limits and network problems show short, actionable messages.
 
 #### Execution Flow
 
 1. User opens the Streamlit web app in a browser.
-2. Clicks the **"Ask me anything!"** button.
-3. The app listens for voice input via the microphone.
-4. Transcribed text is sent to Google Gemini 2.5 Flash for processing.
-5. The AI response is displayed as text and converted to audio via gTTS.
+2. User types a message or records a voice message in the chat box.
+3. Voice messages are sent to Gemini to be transcribed.
+4. The conversation is sent to Gemini, and the reply is streamed into the chat.
+5. `langdetect` finds the reply's language, and gTTS reads the reply aloud in that language.
 6. Audio is played in-browser with an option to download the MP3 file.
 
 ---
@@ -150,16 +152,16 @@ SpeechRecognition
 pyttsx3==2.90
 pyaudio
 wikipedia
+python-dotenv
 ```
 
 **Module 2 (`Multilingual AI Assistant/requirements.txt`):**
 ```
-SpeechRecognition
-pyaudio
-google-generativeai
-gTTS
-pipwin
 streamlit
+google-genai
+gTTS
+langdetect
+python-dotenv
 ```
 
 ---
@@ -188,7 +190,7 @@ pip install -r "Multilingual AI Assistant/requirements.txt"
 streamlit run "Multilingual AI Assistant/main.py"
 ```
 
-> **Note:** You need a valid Google Gemini API key configured in the Module 2 source code for AI responses to work.
+> **Note:** You need a valid Google Gemini API key for AI responses to work. Copy `.env.example` to `.env` and set `GEMINI_API_KEY`. See `README.md` for full setup steps.
 
 ---
 

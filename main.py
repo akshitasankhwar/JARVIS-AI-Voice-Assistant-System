@@ -6,7 +6,12 @@ import datetime
 import webbrowser
 import wikipedia
 import subprocess
-import random 
+import random
+from dotenv import load_dotenv
+
+
+# Load settings (MUSIC_DIR) from the .env file
+load_dotenv()
 
 
 # This is Logger for the application
@@ -88,7 +93,8 @@ def wish_me():
 
 
 def play_music():
-    music_dir = "D:\\Bappy\\Coding\\Youtube\\Python Tutorials\\Mega Projects\\JARVIS-System\\music"   # <-- change this to your music folder
+    # Set MUSIC_DIR in .env to use your own folder; defaults to this project's music/ folder
+    music_dir = os.getenv("MUSIC_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "music")
     try:
         songs = os.listdir(music_dir)
         if songs:

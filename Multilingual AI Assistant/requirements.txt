@@ -1,7 +1,5 @@
-SpeechRecognition
-pyaudio
-google-generativeai
-gTTS
-pipwin
 streamlit
-
+google-genai
+gTTS
+langdetect
+python-dotenv

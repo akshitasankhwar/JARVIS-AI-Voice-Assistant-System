@@ -1,2 +1,23 @@
-venv\
+# Python environments
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets (your real API key lives here)
 .env
+
+# Created automatically when the apps run
+logs/
+*.log
+speech.mp3
+
+# PyInstaller output (see "Build a standalone .exe" in README.md)
+build/
+dist/
+*.spec
+
+# Editor and OS files
+.vscode/
+Thumbs.db
+.DS_Store
